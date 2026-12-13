@@ -26,7 +26,7 @@ function Probe() {
       <button
         type="button"
         onClick={() => {
-          void login("compliance", "FinSar@2026").catch(() => undefined);
+          void login("compliance", "test-password").catch(() => undefined);
         }}
       >
         login

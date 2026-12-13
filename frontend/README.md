@@ -58,8 +58,9 @@ The backend seeds four RBAC users when `DEMO_PASSWORD` is configured:
 | `compliance` | Compliance Officer |
 | `admin` | Administrator |
 
-Use the demo password configured on the backend (the local demo value is
-`FinSar@2026`). The login page shows a demo hint; it is not a production secret.
+Use the demo password configured on the backend. Optionally set
+`NEXT_PUBLIC_DEMO_PASSWORD` locally to show a hint on the login page; never set
+it in a public deployment.
 
 ## Routes
 

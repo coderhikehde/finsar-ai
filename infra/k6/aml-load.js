@@ -27,9 +27,12 @@ export const options = {
 
 const BASE_URL = __ENV.BASE_URL || "http://localhost:8080";
 const USERNAME = __ENV.AML_USERNAME || "analyst";
-const PASSWORD = __ENV.AML_PASSWORD || "FinSar@2026";
+const PASSWORD = __ENV.AML_PASSWORD || "";
 
 export function setup() {
+  if (!PASSWORD) {
+    throw new Error("Set AML_PASSWORD before running the load test");
+  }
   const response = http.post(
     `${BASE_URL}/api/auth/login`,
     JSON.stringify({ username: USERNAME, password: PASSWORD }),

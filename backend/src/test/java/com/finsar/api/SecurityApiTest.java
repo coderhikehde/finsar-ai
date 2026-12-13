@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 @TestPropertySource(properties = {
         "finsar.security.jwt-secret=test-only-jwt-secret-that-is-long-enough-123456",
-        "finsar.security.demo-password=FinSar@2026"
+        "finsar.security.demo-password=test-password"
 })
 class SecurityApiTest {
 
@@ -64,7 +64,7 @@ class SecurityApiTest {
     private String login(String username) throws Exception {
         MvcResult result = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"username\":\"" + username + "\",\"password\":\"FinSar@2026\"}"))
+                        .content("{\"username\":\"" + username + "\",\"password\":\"test-password\"}"))
                 .andExpect(status().isOk())
                 .andReturn();
         JsonNode body = objectMapper.readTree(result.getResponse().getContentAsString());

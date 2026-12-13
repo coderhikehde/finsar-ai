@@ -95,7 +95,7 @@ The backend requires PostgreSQL by default. H2 is kept for fast unit tests.
 | `compliance` | COMPLIANCE_OFFICER |
 | `admin` | ADMIN |
 
-Use the password you put in `DEMO_PASSWORD`. The local example uses a demo password shown in the frontend login hint; never use it in a public deployment.
+Use the password you put in `DEMO_PASSWORD`. Optionally set `NEXT_PUBLIC_DEMO_PASSWORD` locally to show a hint on the login page; never set it in a public deployment.
 
 ## Demo scenarios
 

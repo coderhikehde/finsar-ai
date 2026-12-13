@@ -57,9 +57,10 @@ export function LoginForm() {
     }
   };
 
+  const demoPassword = process.env.NEXT_PUBLIC_DEMO_PASSWORD;
+
   const fillDemo = (demoUsername: string) => {
     setUsername(demoUsername);
-    setPassword("FinSar@2026");
     setError(null);
   };
 
@@ -150,7 +151,15 @@ export function LoginForm() {
           ))}
         </div>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-          Demo password: <code className="rounded bg-card px-1 py-0.5 font-mono text-[11px]">FinSar@2026</code> (local demo only).
+          {demoPassword ? (
+            <>
+              Demo password:{" "}
+              <code className="rounded bg-card px-1 py-0.5 font-mono text-[11px]">{demoPassword}</code>{" "}
+              (local demo only).
+            </>
+          ) : (
+            "Use the demo password configured by the backend administrator."
+          )}
         </p>
       </div>
 
