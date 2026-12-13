@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+    "/api/v1/accounts/{accountNumber}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get"];
+        put: operations["update"];
+        post?: never;
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/transactions": {
         parameters: {
             query?: never;
@@ -174,6 +190,22 @@ export interface paths {
         get: operations["list_1"];
         put?: never;
         post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["create_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -488,6 +520,32 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UpdateAccountRequest: {
+            holderName: string;
+            occupation: string;
+            declaredMonthlyIncome: number;
+            currentBalance: number;
+            /** @enum {string} */
+            riskStatus?: "NORMAL" | "UNDER_INVESTIGATION" | "FROZEN";
+            /** @enum {string} */
+            accountType?: "SAVINGS" | "CURRENT" | "CORPORATE";
+            pan?: string;
+            /** @enum {string} */
+            kycStatus?: "PENDING" | "VERIFIED" | "REJECTED" | "EXPIRED";
+        };
+        AccountDto: {
+            /** Format: int64 */
+            id?: number;
+            accountNumber?: string;
+            holderName?: string;
+            occupation?: string;
+            declaredMonthlyIncome?: number;
+            currentBalance?: number;
+            riskStatus?: string;
+            accountType?: string;
+            pan?: string;
+            kycStatus?: string;
+        };
         TransactionIngestRequest: {
             fromAccount: string;
             toAccount: string;
@@ -568,6 +626,20 @@ export interface components {
             role?: string;
             enabled?: boolean;
         };
+        CreateAccountRequest: {
+            accountNumber: string;
+            holderName: string;
+            occupation: string;
+            declaredMonthlyIncome: number;
+            currentBalance: number;
+            /** @enum {string} */
+            riskStatus?: "NORMAL" | "UNDER_INVESTIGATION" | "FROZEN";
+            /** @enum {string} */
+            accountType?: "SAVINGS" | "CURRENT" | "CORPORATE";
+            pan?: string;
+            /** @enum {string} */
+            kycStatus?: "PENDING" | "VERIFIED" | "REJECTED" | "EXPIRED";
+        };
         AuthResponse: {
             accessToken?: string;
             tokenType?: string;
@@ -585,16 +657,6 @@ export interface components {
         LoginRequest: {
             username: string;
             password: string;
-        };
-        AccountDto: {
-            /** Format: int64 */
-            id?: number;
-            accountNumber?: string;
-            holderName?: string;
-            occupation?: string;
-            declaredMonthlyIncome?: number;
-            currentBalance?: number;
-            riskStatus?: string;
         };
         SimulationResultDto: {
             scenario?: string;
@@ -828,12 +890,12 @@ export interface components {
         };
         PageableObject: {
             sort?: components["schemas"]["SortObject"][];
+            unpaged?: boolean;
             paged?: boolean;
             /** Format: int32 */
             pageNumber?: number;
             /** Format: int32 */
             pageSize?: number;
-            unpaged?: boolean;
             /** Format: int64 */
             offset?: number;
         };
@@ -914,6 +976,74 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountNumber: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AccountDto"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountNumber: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AccountDto"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                accountNumber: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     ingest: {
         parameters: {
             query?: never;
@@ -1232,6 +1362,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["UserDto"];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AccountDto"];
                 };
             };
         };

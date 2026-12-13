@@ -22,7 +22,24 @@ export interface Account {
   declaredMonthlyIncome: number;
   currentBalance: number;
   riskStatus: RiskStatus;
+  accountType?: string;
+  pan?: string | null;
+  kycStatus?: string;
 }
+
+export interface CreateAccountInput {
+  accountNumber: string;
+  holderName: string;
+  occupation: string;
+  declaredMonthlyIncome: number;
+  currentBalance: number;
+  riskStatus?: RiskStatus;
+  accountType?: "SAVINGS" | "CURRENT" | "CORPORATE";
+  pan?: string;
+  kycStatus?: "PENDING" | "VERIFIED" | "REJECTED" | "EXPIRED";
+}
+
+export type UpdateAccountInput = Omit<CreateAccountInput, "accountNumber">;
 
 export interface Transaction {
   id: number;

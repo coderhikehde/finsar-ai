@@ -18,6 +18,10 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/accounts"
 }));
 
+vi.mock("@/components/auth/auth-provider", () => ({
+  useAuth: () => ({ hasRole: () => true })
+}));
+
 describe("AccountsPage", () => {
   it("renders the account feed from the mocked API and filters the table", async () => {
     const user = userEvent.setup();

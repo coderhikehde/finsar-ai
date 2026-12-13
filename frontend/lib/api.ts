@@ -10,9 +10,11 @@ import type {
   ApiRegulationDocument,
   ApiSarListItem,
   ApiTransaction,
+  Account,
   AuditLogEntry,
   AuditVerification,
   AuthResponse,
+  CreateAccountInput,
   FreezeRequest,
   InvestigationResult,
   InvestigationStep,
@@ -27,7 +29,8 @@ import type {
   ShortestPath,
   SimulationResult,
   SpringPage,
-  Transaction
+  Transaction,
+  UpdateAccountInput
 } from "@/types/aml";
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080").replace(/\/$/, "");
@@ -172,6 +175,26 @@ export function fetchAccounts(): Promise<AccountFeed> {
 
 export function simulateScenario(scenario: "SMURFING" | "LAYERING"): Promise<SimulationResult> {
   return request<SimulationResult>(`/api/aml/simulate/${scenario}`, { method: "POST" });
+}
+
+export function createAccount(input: CreateAccountInput): Promise<Account> {
+  return request<Account>("/api/v1/accounts", {
+    method: "POST",
+    body: JSON.stringify(input)
+  });
+}
+
+export function updateAccount(accountNumber: string, input: UpdateAccountInput): Promise<Account> {
+  return request<Account>(`/api/v1/accounts/${encodeURIComponent(accountNumber)}`, {
+    method: "PUT",
+    body: JSON.stringify(input)
+  });
+}
+
+export function deleteAccount(accountNumber: string): Promise<void> {
+  return request<void>(`/api/v1/accounts/${encodeURIComponent(accountNumber)}`, {
+    method: "DELETE"
+  });
 }
 
 export function investigateAccount(accountNumber: string, signal?: AbortSignal): Promise<InvestigationResult> {

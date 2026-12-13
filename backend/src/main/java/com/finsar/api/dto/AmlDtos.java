@@ -17,7 +17,10 @@ public final class AmlDtos {
             String occupation,
             BigDecimal declaredMonthlyIncome,
             BigDecimal currentBalance,
-            String riskStatus
+            String riskStatus,
+            String accountType,
+            String pan,
+            String kycStatus
     ) {
     }
 

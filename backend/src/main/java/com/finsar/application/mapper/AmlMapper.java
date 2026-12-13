@@ -25,7 +25,10 @@ public final class AmlMapper {
                 account.getOccupation(),
                 account.getDeclaredMonthlyIncome(),
                 account.getCurrentBalance(),
-                account.getRiskStatus().name()
+                account.getRiskStatus().name(),
+                account.getAccountType() == null ? null : account.getAccountType().name(),
+                account.getPan(),
+                account.getKycStatus() == null ? null : account.getKycStatus().name()
         );
     }
 

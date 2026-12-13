@@ -38,7 +38,8 @@ public class OpenApiConfig {
                         new Tag().name("Audit").description("Hash-chained audit log"),
                         new Tag().name("User Administration").description("Admin user management"),
                         new Tag().name("Investigation Stream").description("SSE stream of persisted agent steps"),
-                        new Tag().name("Compliance Queries").description("Paginated alerts, SARs, transactions and regulations")
+                        new Tag().name("Compliance Queries").description("Paginated alerts, SARs, transactions and regulations"),
+                        new Tag().name("Account Onboarding").description("Create accounts and update KYC details")
                 ));
     }
 }

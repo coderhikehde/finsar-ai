@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import { FlaskConical, Landmark, Loader2, Play, ShieldAlert } from "lucide-react";
+import { FlaskConical, Landmark, Loader2, Pencil, Play, ShieldAlert, UserPlus } from "lucide-react";
 import { useAccounts } from "@/lib/queries";
 import { simulateScenario } from "@/lib/api";
+import { useAuth } from "@/components/auth/auth-provider";
+import { OnboardAccountDialog } from "@/components/accounts/onboard-account-dialog";
 import { formatInr } from "@/lib/format";
 import type { Account } from "@/types/aml";
 import { PageHeader } from "@/components/ui/page-header";
@@ -27,8 +29,12 @@ export default function AccountsPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const accountsQuery = useAccounts();
+  const { hasRole } = useAuth();
+  const canManageAccounts = hasRole("ADMIN", "SENIOR_ANALYST");
   const [investigateOpen, setInvestigateOpen] = React.useState(false);
   const [investigateAccount, setInvestigateAccount] = React.useState<string | undefined>(undefined);
+  const [accountDialogOpen, setAccountDialogOpen] = React.useState(false);
+  const [editingAccount, setEditingAccount] = React.useState<Account | null>(null);
 
   const simulation = useMutation({
     mutationFn: (scenario: "SMURFING" | "LAYERING") => simulateScenario(scenario),
@@ -98,6 +104,20 @@ export default function AccountsPage() {
         enableHiding: false,
         cell: ({ row }) => (
           <div className="flex justify-end gap-1">
+            {canManageAccounts && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setEditingAccount(row.original);
+                  setAccountDialogOpen(true);
+                }}
+              >
+                <Pencil className="size-3.5" />
+                Edit
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="sm"
@@ -114,7 +134,7 @@ export default function AccountsPage() {
         )
       }
     ],
-    []
+    [canManageAccounts]
   );
 
   const accounts = accountsQuery.data?.accounts ?? [];
@@ -126,10 +146,24 @@ export default function AccountsPage() {
         title="Accounts"
         description="Monitored customer accounts with KYC income, balances and risk status from the FinSAR account feed."
         actions={
-          <Button onClick={() => { setInvestigateAccount(undefined); setInvestigateOpen(true); }}>
-            <Play className="size-4" />
-            Run investigation
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {canManageAccounts && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setEditingAccount(null);
+                  setAccountDialogOpen(true);
+                }}
+              >
+                <UserPlus className="size-4" />
+                Add account
+              </Button>
+            )}
+            <Button onClick={() => { setInvestigateAccount(undefined); setInvestigateOpen(true); }}>
+              <Play className="size-4" />
+              Run investigation
+            </Button>
+          </div>
         }
       />
 
@@ -221,6 +255,12 @@ export default function AccountsPage() {
         open={investigateOpen}
         onOpenChange={setInvestigateOpen}
         defaultAccount={investigateAccount}
+      />
+
+      <OnboardAccountDialog
+        open={accountDialogOpen}
+        onOpenChange={setAccountDialogOpen}
+        account={editingAccount}
       />
 
       <p className="text-xs text-muted-foreground">

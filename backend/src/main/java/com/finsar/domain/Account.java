@@ -1,5 +1,7 @@
 package com.finsar.domain;
 
+import com.finsar.domain.enums.AccountType;
+import com.finsar.domain.enums.KycStatus;
 import com.finsar.domain.enums.RiskStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,11 +11,14 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "accounts")
+@SQLRestriction("deleted = false")
 public class Account extends AuditableEntity {
 
     @Id
@@ -39,6 +44,22 @@ public class Account extends AuditableEntity {
     @Column(nullable = false, length = 32)
     private RiskStatus riskStatus;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private AccountType accountType;
+
+    @Column(length = 10)
+    private String pan;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 24)
+    private KycStatus kycStatus;
+
+    @Column(nullable = false)
+    private boolean deleted;
+
+    private LocalDateTime deletedAt;
+
     public Account() {
     }
 
@@ -50,6 +71,9 @@ public class Account extends AuditableEntity {
         this.declaredMonthlyIncome = declaredMonthlyIncome;
         this.currentBalance = currentBalance;
         this.riskStatus = riskStatus;
+        this.accountType = AccountType.SAVINGS;
+        this.kycStatus = KycStatus.PENDING;
+        this.deleted = false;
     }
 
     public Long getId() {
@@ -102,5 +126,42 @@ public class Account extends AuditableEntity {
 
     public void setRiskStatus(RiskStatus riskStatus) {
         this.riskStatus = riskStatus;
+    }
+
+    public AccountType getAccountType() {
+        return accountType;
+    }
+
+    public void setAccountType(AccountType accountType) {
+        this.accountType = accountType;
+    }
+
+    public String getPan() {
+        return pan;
+    }
+
+    public void setPan(String pan) {
+        this.pan = pan;
+    }
+
+    public KycStatus getKycStatus() {
+        return kycStatus;
+    }
+
+    public void setKycStatus(KycStatus kycStatus) {
+        this.kycStatus = kycStatus;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public LocalDateTime getDeletedAt() {
+        return deletedAt;
+    }
+
+    public void softDelete() {
+        this.deleted = true;
+        this.deletedAt = LocalDateTime.now();
     }
 }

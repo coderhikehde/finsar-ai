@@ -41,7 +41,8 @@ class NarrativeGroundingValidatorTest {
 
     private AccountDto account() {
         return new AccountDto(1L, "10294", "Aarav Sharma", "College Student",
-                new BigDecimal("5000.00"), new BigDecimal("4600.00"), "NORMAL");
+                new BigDecimal("5000.00"), new BigDecimal("4600.00"), "NORMAL",
+                "SAVINGS", "ABCDE1234F", "VERIFIED");
     }
 
     private VelocityMetricsDto metrics() {
