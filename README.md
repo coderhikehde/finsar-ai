@@ -6,6 +6,15 @@ FinSAR AI is a full-stack Anti-Money Laundering investigation platform for detec
 
 > Demo/reference implementation. It is not a certified FIU-IND filing system and does not provide legal advice.
 
+## Live demo
+
+- Frontend: **https://finsar-frontend.onrender.com**
+- Backend: **https://finsar-backend.onrender.com**
+- API docs: **https://finsar-backend.onrender.com/swagger-ui.html**
+- Health: **https://finsar-backend.onrender.com/health**
+
+Free Render instances cold-start after inactivity, so the first request can take a few minutes. The login page lists the demo roles and the configured demo hint. Use the `DEMO_PASSWORD` configured for the deployment.
+
 ## The problem
 
 AML analysts drown in alerts while regulators require defensible, reproducible evidence. A useful investigation system must:
@@ -147,6 +156,7 @@ Current measured evidence:
 - [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) - ER diagram
 - [`docs/adr/`](docs/adr/) - architecture decision records
 - [`docs/openapi.json`](docs/openapi.json) - exported OpenAPI document
+- [`docs/LEARNING_GUIDE.md`](docs/LEARNING_GUIDE.md) - beginner-to-advanced explanation of the whole system
 
 ## Project layout
 

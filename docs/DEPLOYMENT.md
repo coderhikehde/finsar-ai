@@ -1,6 +1,17 @@
 # Deployment
 
-The project is deployable to free-tier-friendly services. Nothing in this document claims a live public deployment already exists.
+## Current live deployment
+
+- Frontend (Render): https://finsar-frontend.onrender.com
+- Backend (Render): https://finsar-backend.onrender.com
+- Database (Neon PostgreSQL + PGVector): managed by the deployment environment
+- API docs: https://finsar-backend.onrender.com/swagger-ui.html
+
+The Render free tier cold-starts after inactivity. The backend has been observed taking several minutes to wake.
+
+## Alternative deployment reference
+
+The project is deployable to other free-tier-friendly services as described below.
 
 ## Topology
 
