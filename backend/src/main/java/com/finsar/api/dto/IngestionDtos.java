@@ -24,7 +24,8 @@ public final class IngestionDtos {
             @NotNull @DecimalMin("0.01") @Digits(integer = 16, fraction = 2) BigDecimal amount,
             LocalDateTime timestamp,
             @NotNull Channel channel,
-            @Size(max = 512) String flagReason
+            @Size(max = 512) String flagReason,
+            @Size(max = 56) String country
     ) {
     }
 

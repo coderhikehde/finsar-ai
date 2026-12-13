@@ -41,6 +41,24 @@ export interface CreateAccountInput {
 
 export type UpdateAccountInput = Omit<CreateAccountInput, "accountNumber">;
 
+export interface IngestTransactionInput {
+  fromAccount: string;
+  toAccount: string;
+  amount: number;
+  timestamp?: string;
+  channel: "UPI" | "IMPS" | "NEFT" | "RTGS" | "SWIFT" | "CASH" | "CHEQUE";
+  flagReason?: string;
+  country?: string;
+}
+
+export interface IngestionAccepted {
+  requestId: string;
+  status: string;
+  accepted: number;
+  idempotencyKey: string;
+  duplicate: boolean;
+}
+
 export interface Transaction {
   id: number;
   fromAccount: string;

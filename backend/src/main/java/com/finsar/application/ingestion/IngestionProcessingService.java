@@ -50,7 +50,7 @@ public class IngestionProcessingService {
             String counterparty = from.isPresent() ? request.toAccount() : request.fromAccount();
             LocalDateTime timestamp = request.timestamp() == null ? LocalDateTime.now() : request.timestamp();
 
-            transactions.add(new Transaction(
+            Transaction transaction = new Transaction(
                     request.fromAccount(),
                     request.toAccount(),
                     request.amount().setScale(2, RoundingMode.HALF_UP),
@@ -59,7 +59,9 @@ public class IngestionProcessingService {
                     request.flagReason(),
                     primary.getId(),
                     counterparty
-            ));
+            );
+            transaction.setCounterpartyCountry(request.country());
+            transactions.add(transaction);
             from.ifPresent(account -> affectedAccounts.add(account.getAccountNumber()));
             to.ifPresent(account -> affectedAccounts.add(account.getAccountNumber()));
         }

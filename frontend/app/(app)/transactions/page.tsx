@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { ColumnDef } from "@tanstack/react-table";
-import { ArrowLeftRight, Filter, Info, RotateCcw, Waves } from "lucide-react";
+import { ArrowLeftRight, Filter, Info, Plus, RotateCcw, Waves } from "lucide-react";
 import { useAccounts } from "@/lib/queries";
 import { burstGroups } from "@/lib/derive";
 import { formatInr, formatDateTimeIst, istDateKey } from "@/lib/format";
@@ -19,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/ui/error-state";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DataTable } from "@/components/data/data-table";
+import { NewTransactionDialog } from "@/components/transactions/new-transaction-dialog";
 
 interface TransactionRow extends Transaction {
   direction: "Credit" | "Debit" | "External";
@@ -29,6 +30,7 @@ interface TransactionRow extends Transaction {
 
 export default function TransactionsPage() {
   const accountsQuery = useAccounts();
+  const [newTransactionOpen, setNewTransactionOpen] = React.useState(false);
   const [accountFilter, setAccountFilter] = React.useState("ALL");
   const [direction, setDirection] = React.useState("ALL");
   const [channel, setChannel] = React.useState("ALL");
@@ -180,14 +182,22 @@ export default function TransactionsPage() {
         eyebrow="Monitoring"
         title="Transactions"
         description="Explore the recent transaction feed with burst-window detection and structured-credit highlighting."
+        actions={
+          <Button onClick={() => setNewTransactionOpen(true)}>
+            <Plus className="size-4" />
+            New transaction
+          </Button>
+        }
       />
+
+      <NewTransactionDialog open={newTransactionOpen} onOpenChange={setNewTransactionOpen} />
 
       <div className="flex items-start gap-2.5 rounded-lg border border-info/25 bg-info/5 px-4 py-3 text-sm">
         <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
         <p>
           This explorer reads the <span className="font-medium">recent transaction feed</span> returned by{" "}
-          <code className="rounded bg-muted px-1 font-mono text-xs">/api/aml/accounts</code>. A paginated transaction
-          query endpoint is not available in this build, so older history is out of scope.
+          <code className="rounded bg-muted px-1 font-mono text-xs">/api/aml/accounts</code>. Account 360 uses the
+          paginated per-account query endpoint for deeper history.
         </p>
       </div>
 

@@ -4,5 +4,8 @@ public enum Channel {
     UPI,
     IMPS,
     NEFT,
-    SWIFT
+    RTGS,
+    SWIFT,
+    CASH,
+    CHEQUE
 }

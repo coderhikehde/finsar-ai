@@ -16,6 +16,8 @@ import type {
   AuthResponse,
   CreateAccountInput,
   FreezeRequest,
+  IngestTransactionInput,
+  IngestionAccepted,
   InvestigationResult,
   InvestigationStep,
   InvestigationStreamComplete,
@@ -182,6 +184,17 @@ export function createAccount(input: CreateAccountInput): Promise<Account> {
     method: "POST",
     body: JSON.stringify(input)
   });
+}
+
+export function ingestTransaction(
+  input: IngestTransactionInput,
+  idempotencyKey: string
+): Promise<IngestionAccepted> {
+  return request<IngestionAccepted>(
+    "/api/v1/transactions",
+    { method: "POST", body: JSON.stringify(input) },
+    { headers: { "Idempotency-Key": idempotencyKey } }
+  );
 }
 
 export function updateAccount(accountNumber: string, input: UpdateAccountInput): Promise<Account> {

@@ -51,6 +51,9 @@ public class Transaction extends AuditableEntity {
     @Column(length = 64)
     private String counterparty;
 
+    @Column(length = 56)
+    private String counterpartyCountry;
+
     public Transaction() {
     }
 
@@ -138,5 +141,13 @@ public class Transaction extends AuditableEntity {
 
     public void setCounterparty(String counterparty) {
         this.counterparty = counterparty;
+    }
+
+    public String getCounterpartyCountry() {
+        return counterpartyCountry;
+    }
+
+    public void setCounterpartyCountry(String counterpartyCountry) {
+        this.counterpartyCountry = counterpartyCountry;
     }
 }
