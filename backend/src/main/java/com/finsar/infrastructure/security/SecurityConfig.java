@@ -33,6 +33,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    JwtAuthenticationFilter jwtAuthenticationFilter,
                                                    RequestSizeLimitFilter requestSizeLimitFilter,
+                                                   RateLimitFilter rateLimitFilter,
+                                                   DemoReadOnlyFilter demoReadOnlyFilter,
                                                    CorsConfigurationSource corsConfigurationSource) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -73,7 +75,9 @@ public class SecurityConfig {
                         })
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(requestSizeLimitFilter, JwtAuthenticationFilter.class);
+                .addFilterBefore(requestSizeLimitFilter, JwtAuthenticationFilter.class)
+                .addFilterBefore(rateLimitFilter, JwtAuthenticationFilter.class)
+                .addFilterAfter(demoReadOnlyFilter, JwtAuthenticationFilter.class);
         return http.build();
     }
 

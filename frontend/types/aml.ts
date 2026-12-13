@@ -205,6 +205,7 @@ export interface AuthUser {
   username: string;
   displayName: string;
   role: Role;
+  readOnly: boolean;
 }
 
 export interface AuthResponse {
@@ -315,6 +316,21 @@ export interface AdminUser {
   displayName: string;
   role: Role;
   enabled: boolean;
+  readOnly: boolean;
+}
+
+export interface DemoScenario {
+  name: string;
+  accountNumber: string;
+  expectedTypology: string;
+  description: string;
+}
+
+export interface DemoResetResponse {
+  status: string;
+  message: string;
+  scenarios: DemoScenario[];
+  resetAt: string;
 }
 
 export interface AccountGraphNode {

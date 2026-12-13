@@ -101,7 +101,8 @@ export const authResponse: AuthResponse = {
     id: 3,
     username: "compliance",
     displayName: "Rohan Compliance Officer",
-    role: "COMPLIANCE_OFFICER"
+    role: "COMPLIANCE_OFFICER",
+    readOnly: false
   }
 };
 

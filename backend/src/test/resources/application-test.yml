@@ -12,3 +12,13 @@ spring:
   h2:
     console:
       enabled: false
+
+finsar:
+  demo:
+    enabled: true
+    read-only-users: true
+  rate-limit:
+    enabled: true
+    login-per-minute: 1000
+    general-per-minute: 10000
+    investigation-per-hour: 1000

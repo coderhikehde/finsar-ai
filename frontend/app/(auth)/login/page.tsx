@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ShieldCheck } from "lucide-react";
+import { Clock3, ShieldCheck } from "lucide-react";
 import { LoginForm } from "@/components/auth/login-form";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
+  const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
   return (
     <main className="grid min-h-screen lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <section className="relative hidden overflow-hidden bg-[hsl(216_62%_16%)] p-10 text-white lg:flex lg:flex-col lg:justify-between">
@@ -83,6 +84,16 @@ export default function LoginPage() {
           <Suspense fallback={<Skeleton className="h-80 w-full" />}>
             <LoginForm />
           </Suspense>
+
+          {demoMode && (
+            <div className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2.5 text-xs text-muted-foreground">
+              <Clock3 className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+              <p>
+                Free-tier hosting: the first load may take ~30 seconds while the service wakes. This
+                environment uses synthetic data only.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </main>

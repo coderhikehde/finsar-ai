@@ -18,7 +18,8 @@ public final class AuthDtos {
             Long id,
             String username,
             String displayName,
-            String role
+            String role,
+            boolean readOnly
     ) {
     }
 

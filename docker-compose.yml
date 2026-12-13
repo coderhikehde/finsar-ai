@@ -31,6 +31,11 @@ services:
       DEMO_PASSWORD: ${DEMO_PASSWORD:?DEMO_PASSWORD must be set}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      DEMO_READ_ONLY_USERS: ${DEMO_READ_ONLY_USERS:-true}
+      RATE_LIMIT_LOGIN_PER_MINUTE: ${RATE_LIMIT_LOGIN_PER_MINUTE:-5}
+      RATE_LIMIT_GENERAL_PER_MINUTE: ${RATE_LIMIT_GENERAL_PER_MINUTE:-120}
+      RATE_LIMIT_INVESTIGATION_PER_HOUR: ${RATE_LIMIT_INVESTIGATION_PER_HOUR:-5}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
     ports:
@@ -50,6 +55,7 @@ services:
       context: ./frontend
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+        NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-false}
     container_name: finsar-frontend
     restart: unless-stopped
     ports:

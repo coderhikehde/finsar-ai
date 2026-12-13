@@ -52,10 +52,13 @@ JWT_SECRET=<at least 32 random characters>
 DEMO_PASSWORD=<strong demo password>
 CORS_ALLOWED_ORIGINS=https://<your-vercel-app>
 COOKIE_SECURE=true
+DEMO_MODE=true
 DATABASE_URL=...
 DATABASE_USER=...
 DATABASE_PASSWORD=...
 ```
+
+`DEMO_MODE=true` enables the synthetic-data banner, read-only demo users and the ADMIN scenario-reset endpoint. Per-IP limits default to login 5/min, API 120/min and investigation runs 5/hour (`RATE_LIMIT_*` overrides).
 
 Optional LLM keys: `OPENAI_API_KEY`, `GROQ_API_KEY`.
 

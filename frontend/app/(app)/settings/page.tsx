@@ -11,6 +11,7 @@ import {
   Palette,
   Plus,
   RefreshCw,
+  RotateCcw,
   ShieldCheck,
   Sun,
   Trash2,
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useTheme } from "@/components/theme-provider";
-import { createAdminUser, listAdminUsers, setAdminUserEnabled } from "@/lib/api";
+import { createAdminUser, listAdminUsers, resetDemoData, setAdminUserEnabled } from "@/lib/api";
 import { clearCases, getCases, readSavedViews } from "@/lib/journal";
 import { formatDateTimeIst, formatMinutes } from "@/lib/format";
 import { ROLE_DESCRIPTIONS, ROLE_LABELS } from "@/lib/navigation";
@@ -53,6 +54,8 @@ export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const queryClient = useQueryClient();
   const isAdmin = hasRole("ADMIN");
+  const readOnly = Boolean(user?.readOnly);
+  const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
   const [clearOpen, setClearOpen] = React.useState(false);
   const [journalCount, setJournalCount] = React.useState(0);
   const [viewsCount, setViewsCount] = React.useState(0);
@@ -109,6 +112,21 @@ export default function SettingsPage() {
     }
   });
 
+  const resetMutation = useMutation({
+    mutationFn: resetDemoData,
+    onSuccess: (result) => {
+      void queryClient.invalidateQueries();
+      toast({ title: "Demo data reset", description: result.message, variant: "success" });
+    },
+    onError: (error) => {
+      toast({
+        title: "Demo reset failed",
+        description: error instanceof Error ? error.message : "The request was rejected.",
+        variant: "destructive"
+      });
+    }
+  });
+
   const minutes = expiresInSeconds ? Math.floor(expiresInSeconds / 60) : 0;
   const seconds = expiresInSeconds ? expiresInSeconds % 60 : 0;
 
@@ -136,6 +154,12 @@ export default function SettingsPage() {
               <span className="text-xs text-muted-foreground">Role</span>
               <Badge variant="secondary">{user ? ROLE_LABELS[user.role] : "—"}</Badge>
             </div>
+            {readOnly && (
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-muted-foreground">Access</span>
+                <Badge variant="warning">Read-only demo</Badge>
+              </div>
+            )}
             <p className="rounded-md bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
               {user ? ROLE_DESCRIPTIONS[user.role] : ""}
             </p>
@@ -254,7 +278,11 @@ export default function SettingsPage() {
               <Users className="size-4 text-accent" aria-hidden="true" />
               User administration
             </CardTitle>
-            <CardDescription>Administrators can create users and enable or disable access.</CardDescription>
+            <CardDescription>
+              {readOnly
+                ? "This demo administrator is read-only: user creation and access changes are enforced off by the backend."
+                : "Administrators can create users and enable or disable access."}
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 pt-4">
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
@@ -285,7 +313,7 @@ export default function SettingsPage() {
                 <Button
                   className="w-full"
                   onClick={() => createMutation.mutate()}
-                  disabled={createMutation.isPending || newUser.password.length < 12 || !newUser.username || !newUser.displayName}
+                  disabled={readOnly || createMutation.isPending || newUser.password.length < 12 || !newUser.username || !newUser.displayName}
                 >
                   <Plus className="size-4" />
                   Create
@@ -325,7 +353,7 @@ export default function SettingsPage() {
                         <div className="flex items-center gap-2">
                           <Switch
                             checked={entry.enabled}
-                            disabled={toggleMutation.isPending || entry.id === user?.id}
+                            disabled={readOnly || toggleMutation.isPending || entry.id === user?.id}
                             onCheckedChange={(checked) => toggleMutation.mutate({ id: entry.id, enabled: checked })}
                             aria-label={`${entry.enabled ? "Disable" : "Enable"} ${entry.username}`}
                           />
@@ -339,6 +367,30 @@ export default function SettingsPage() {
                 </TableBody>
               </Table>
             )}
+          </CardContent>
+        </Card>
+      )}
+
+      {isAdmin && demoMode && (
+        <Card>
+          <CardHeader className="border-b border-border">
+            <CardTitle className="flex items-center gap-2">
+              <RotateCcw className="size-4 text-accent" aria-hidden="true" />
+              Demo data
+            </CardTitle>
+            <CardDescription>
+              Restore the smurfing, layering and benign false-positive scenarios. Users, sessions and the audit log are
+              preserved.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap items-center gap-3 pt-4">
+            <Button variant="outline" size="sm" onClick={() => resetMutation.mutate()} disabled={resetMutation.isPending}>
+              <RotateCcw className="size-3.5" />
+              {resetMutation.isPending ? "Resetting…" : "Reset demo scenarios"}
+            </Button>
+            <span className="text-xs text-muted-foreground">
+              Synthetic data only. The reset is recorded through the normal application logs.
+            </span>
           </CardContent>
         </Card>
       )}

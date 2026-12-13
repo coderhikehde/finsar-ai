@@ -95,16 +95,25 @@ The backend requires PostgreSQL by default. H2 is kept for fast unit tests.
 
 ## Demo credentials
 
-`DEMO_PASSWORD` seeds one demo user per role:
+The public deployment runs with `DEMO_MODE=true`. `DEMO_PASSWORD` seeds one demo user per role:
 
-| Username | Role |
-| --- | --- |
-| `analyst` | ANALYST |
-| `senior` | SENIOR_ANALYST |
-| `compliance` | COMPLIANCE_OFFICER |
-| `admin` | ADMIN |
+| Username | Role | Access |
+| --- | --- | --- |
+| `analyst` | ANALYST | Read-only demo |
+| `senior` | SENIOR_ANALYST | Read-only demo |
+| `compliance` | COMPLIANCE_OFFICER | Read-only demo |
+| `admin` | ADMIN | Read-only demo |
 
-Use the password you put in `DEMO_PASSWORD`. Optionally set `NEXT_PUBLIC_DEMO_PASSWORD` locally to show a hint on the login page; never set it in a public deployment.
+Use the password configured as `DEMO_PASSWORD` on the backend deployment (Render → `finsar-backend` → Environment). It is a deployment secret and is never committed to this repository; the login page does not display it. Demo users can investigate, run scenarios, approve SARs and exercise maker-checker, but they cannot create or change users, change passwords or import account/transaction data - the backend rejects those calls.
+
+The demo ADMIN can reseed the smurfing, layering and benign scenarios from **Settings → Demo data** or with:
+
+```bash
+curl -X POST https://finsar-backend.onrender.com/api/v1/admin/demo/reset \
+  -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+Optionally set `NEXT_PUBLIC_DEMO_PASSWORD` locally to show a hint on the login page; never set it in a public deployment.
 
 ## Demo scenarios
 
@@ -117,6 +126,12 @@ The script runs three scenarios against the API:
 1. **Smurfing** - 5 × ₹49,500 credits into the student account, then a consolidated offshore outflow. Expected risk: **96/100**, `SMURFING_STRUCTURING`.
 2. **Layering** - SWIFT shell inflows and rapid onward transfers through the corporate account. Expected typology: `RAPID_LAYERING`.
 3. **Benign** - a normal salaried account investigation for false-positive comparison.
+
+In demo mode, the ADMIN reset endpoint restores the same three scenarios without shell access:
+
+```bash
+curl -X POST "$BASE_URL/api/v1/admin/demo/reset" -H "Authorization: Bearer $ADMIN_TOKEN"
+```
 
 A 3-minute UI walkthrough is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 

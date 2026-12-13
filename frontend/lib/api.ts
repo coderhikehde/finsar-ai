@@ -15,6 +15,7 @@ import type {
   AuditVerification,
   AuthResponse,
   CreateAccountInput,
+  DemoResetResponse,
   FreezeRequest,
   IngestTransactionInput,
   IngestionAccepted,
@@ -416,6 +417,10 @@ export function setAdminUserEnabled(id: number, enabled: boolean): Promise<Admin
     method: "PATCH",
     body: JSON.stringify({ enabled })
   });
+}
+
+export function resetDemoData(): Promise<DemoResetResponse> {
+  return request<DemoResetResponse>("/api/v1/admin/demo/reset", { method: "POST" });
 }
 
 /* ------------------------------------------------------------------ */

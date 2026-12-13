@@ -4,6 +4,7 @@ import com.finsar.api.dto.UserAdminDtos.CreateUserRequest;
 import com.finsar.api.dto.UserAdminDtos.UserDto;
 import com.finsar.domain.security.AppUser;
 import com.finsar.infrastructure.persistence.UserRepository;
+import com.finsar.infrastructure.security.DemoAccessGuard;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +16,14 @@ public class UserAdminService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final DemoAccessGuard demoAccessGuard;
 
-    public UserAdminService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserAdminService(UserRepository userRepository,
+                            PasswordEncoder passwordEncoder,
+                            DemoAccessGuard demoAccessGuard) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.demoAccessGuard = demoAccessGuard;
     }
 
     @Transactional(readOnly = true)
@@ -28,6 +33,7 @@ public class UserAdminService {
 
     @Transactional
     public UserDto createUser(CreateUserRequest request) {
+        demoAccessGuard.requireWritable("create users or set passwords");
         if (userRepository.existsByUsername(request.username())) {
             throw new IllegalArgumentException("Username already exists: " + request.username());
         }
@@ -42,6 +48,7 @@ public class UserAdminService {
 
     @Transactional
     public UserDto setEnabled(Long userId, boolean enabled) {
+        demoAccessGuard.requireWritable("change user access");
         AppUser user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
         user.setEnabled(enabled);
@@ -54,7 +61,8 @@ public class UserAdminService {
                 user.getUsername(),
                 user.getDisplayName(),
                 user.getRole().name(),
-                user.isEnabled()
+                user.isEnabled(),
+                user.isReadOnly()
         );
     }
 }

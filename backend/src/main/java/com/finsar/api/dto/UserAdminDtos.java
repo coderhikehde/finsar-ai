@@ -15,7 +15,8 @@ public final class UserAdminDtos {
             String username,
             String displayName,
             String role,
-            boolean enabled
+            boolean enabled,
+            boolean readOnly
     ) {
     }
 

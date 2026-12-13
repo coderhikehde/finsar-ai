@@ -144,7 +144,8 @@ public class AuthService {
                 accessToken,
                 "Bearer",
                 properties.accessTokenSeconds(),
-                new AuthUserDto(user.getId(), user.getUsername(), user.getDisplayName(), user.getRole().name())
+                new AuthUserDto(user.getId(), user.getUsername(), user.getDisplayName(), user.getRole().name(),
+                        user.isReadOnly())
         );
     }
 }

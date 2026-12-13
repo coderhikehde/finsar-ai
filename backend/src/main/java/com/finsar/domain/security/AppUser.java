@@ -37,6 +37,9 @@ public class AppUser {
     @Column(nullable = false)
     private boolean enabled;
 
+    @Column(name = "read_only", nullable = false)
+    private boolean readOnly;
+
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
@@ -94,6 +97,14 @@ public class AppUser {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+    }
+
+    public boolean isReadOnly() {
+        return readOnly;
+    }
+
+    public void setReadOnly(boolean readOnly) {
+        this.readOnly = readOnly;
     }
 
     public LocalDateTime getCreatedAt() {
