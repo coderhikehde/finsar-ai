@@ -3,6 +3,7 @@ package com.finsar.application.demo;
 import com.finsar.api.dto.DemoDtos.DemoResetResponse;
 import com.finsar.api.dto.DemoDtos.DemoScenarioDto;
 import com.finsar.application.SimulationService;
+import com.finsar.application.ingestion.IncrementalDetectionService;
 import com.finsar.domain.Account;
 import com.finsar.domain.Transaction;
 import com.finsar.domain.enums.Channel;
@@ -38,6 +39,7 @@ public class DemoResetService {
 
     private final DemoProperties demoProperties;
     private final SimulationService simulationService;
+    private final IncrementalDetectionService incrementalDetectionService;
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     private final SARReportRepository sarReportRepository;
@@ -50,6 +52,7 @@ public class DemoResetService {
 
     public DemoResetService(DemoProperties demoProperties,
                             SimulationService simulationService,
+                            IncrementalDetectionService incrementalDetectionService,
                             AccountRepository accountRepository,
                             TransactionRepository transactionRepository,
                             SARReportRepository sarReportRepository,
@@ -61,6 +64,7 @@ public class DemoResetService {
                             IdempotencyRepository idempotencyRepository) {
         this.demoProperties = demoProperties;
         this.simulationService = simulationService;
+        this.incrementalDetectionService = incrementalDetectionService;
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
         this.sarReportRepository = sarReportRepository;
@@ -123,6 +127,8 @@ public class DemoResetService {
 
         simulationService.simulate("SMURFING");
         simulationService.simulate("LAYERING");
+        // Populate the Alerts queue so the demo can start from a triage alert.
+        incrementalDetectionService.rescoreAccounts(List.of("10294", "88310", "44912"));
 
         return new DemoResetResponse(
                 "RESET",

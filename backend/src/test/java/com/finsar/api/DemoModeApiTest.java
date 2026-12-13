@@ -82,6 +82,12 @@ class DemoModeApiTest {
                 .andExpect(jsonPath("$.scenarios[0].accountNumber").value("10294"))
                 .andExpect(jsonPath("$.scenarios[1].accountNumber").value("88310"))
                 .andExpect(jsonPath("$.scenarios[2].accountNumber").value("44912"));
+
+        // The reset also runs detection so the Alerts queue is usable in the demo.
+        mockMvc.perform(get("/api/v1/alerts")
+                        .header("Authorization", "Bearer " + admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(org.hamcrest.Matchers.greaterThan(0)));
     }
 
     @Test
