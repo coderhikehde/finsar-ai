@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 42% 97%;
+    --foreground: 216 52% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 52% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 52% 13%;
+    --primary: 216 68% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 36% 93%;
+    --secondary-foreground: 216 45% 20%;
+    --muted: 214 34% 94%;
+    --muted-foreground: 215 17% 42%;
+    --accent: 174 72% 26%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 68% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 62% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 88% 34%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 82% 40%;
+    --info-foreground: 0 0% 100%;
+    --border: 215 28% 87%;
+    --input: 215 28% 84%;
+    --ring: 216 68% 30%;
+    --sidebar: 216 62% 16%;
+    --sidebar-foreground: 213 40% 92%;
+    --sidebar-muted: 214 28% 64%;
+    --sidebar-active: 216 52% 24%;
+    --shadow: 216 45% 20%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 218 45% 7%;
+    --foreground: 213 36% 92%;
+    --card: 218 38% 10%;
+    --card-foreground: 213 36% 92%;
+    --popover: 218 38% 11%;
+    --popover-foreground: 213 36% 92%;
+    --primary: 213 84% 66%;
+    --primary-foreground: 218 50% 9%;
+    --secondary: 217 28% 17%;
+    --secondary-foreground: 213 34% 90%;
+    --muted: 217 27% 16%;
+    --muted-foreground: 214 18% 64%;
+    --accent: 172 56% 46%;
+    --accent-foreground: 218 50% 9%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 54% 48%;
+    --success-foreground: 218 50% 9%;
+    --warning: 38 88% 56%;
+    --warning-foreground: 218 50% 9%;
+    --info: 208 82% 62%;
+    --info-foreground: 218 50% 9%;
+    --border: 217 25% 20%;
+    --input: 217 25% 24%;
+    --ring: 213 84% 66%;
+    --sidebar: 219 44% 8%;
+    --sidebar-foreground: 213 36% 92%;
+    --sidebar-muted: 214 20% 62%;
+    --sidebar-active: 218 34% 16%;
+    --shadow: 220 70% 2%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sr-only-table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+/* Radix state animations */
+[data-state="open"].animate-popover,
+[data-radix-popper-content-wrapper] [data-state="open"] {
+  animation: fade-in 140ms ease-out;
+}
+
+[data-state="open"] > .animate-overlay {
+  animation: fade-in 160ms ease-out;
+}
+
+[data-state="open"] > .animate-content {
+  animation: slide-up 180ms ease-out;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
