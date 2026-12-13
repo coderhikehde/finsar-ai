@@ -23,7 +23,7 @@ It performs:
 variants) and 50 negatives (same surname with a different given name, plus
 unrelated names).
 
-Measured at the default threshold **0.85**:
+Measured at the default threshold **0.85** on a **synthetic 100-pair set, optimistic**:
 
 ```text
 SCREENING_EVAL pairs=100 precision=1.000 recall=1.000 f1=1.000 tp=50 fp=0 fn=0 tn=50

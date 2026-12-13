@@ -153,8 +153,8 @@ Current measured evidence:
 
 - RAG retrieval evaluation: **hit@3 = 1.000 (20/20)** - [`docs/RAG_EVAL.md`](docs/RAG_EVAL.md)
 - Baseline API performance: **25 ms p95** for the account feed and **19 ms p95** for depth-3 graph analysis over 200 requests at concurrency 10 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)
-- 1M-transaction PostgreSQL run: **92 ms p95** for the account feed and **708 ms p95** for paginated account transactions after fixing an unbounded feed query and adding the timestamp index.
-- JaCoCo line-coverage gate at 80% for the detection-rule bundle and SAR lifecycle.
+- 1M-transaction PostgreSQL run: **92 ms p95** for the account feed and **708 ms p95** for paginated account transactions after fixing an unbounded feed query and adding the timestamp index - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)
+- JaCoCo line-coverage gate at 80% for the detection-rule bundle and SAR lifecycle - [`backend/pom.xml`](backend/pom.xml)
 - k6 and the graph endpoint at 1M remain open; see `docs/PERFORMANCE.md`.
 
 ## Regulatory and security docs
