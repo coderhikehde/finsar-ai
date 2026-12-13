@@ -1,0 +1,118 @@
+server:
+  port: 8080
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-swallow-size: 5MB
+
+spring:
+  application:
+    name: finsar-ai
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/finsar}
+    driver-class-name: org.postgresql.Driver
+    username: ${DATABASE_USER:finsar}
+    password: ${DATABASE_PASSWORD:finsar}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+finsar:
+  ai:
+    openai-api-key: ${OPENAI_API_KEY:}
+    groq-api-key: ${GROQ_API_KEY:}
+    openai-model: ${OPENAI_MODEL:gpt-4o-mini}
+    groq-model: ${GROQ_MODEL:llama-3.3-70b-versatile}
+    timeout-seconds: 8
+  security:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    jwt-secret: ${JWT_SECRET:}
+    access-token-seconds: 900
+    refresh-token-seconds: 604800
+    demo-password: ${DEMO_PASSWORD:}
+    cookie-secure: ${COOKIE_SECURE:false}
+    max-request-bytes: ${MAX_REQUEST_BYTES:5242880}
+  agent:
+    max-steps: 8
+    max-token-budget: 6000
+    token-estimate-per-step: 500
+  rag:
+    embedding-provider: ${RAG_EMBEDDING_PROVIDER:local}
+    openai-embedding-model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    chunk-size: 700
+    vector-weight: 0.7
+    keyword-weight: 0.3
+    top-k: 3
+  ingestion:
+    queue-capacity: 1000
+    workers: 8
+  detection:
+    window-minutes: 10
+    rescoring-cron: "0 0 2 * * *"
+    structuring:
+      lower-bound: 45000
+      threshold: 50000
+      min-count: 3
+      score: 45
+    rapid-pass-through:
+      min-retention-percent: 90
+      max-minutes: 15
+      score: 20
+    layering:
+      min-counterparties: 5
+      min-inflows: 3
+      min-outflows: 2
+      base-score: 30
+      max-bonus: 10
+    income-mismatch:
+      multiple-threshold: 5
+      score: 25
+    cross-border:
+      min-count: 1
+      base-score: 6
+      elevated-min-count: 3
+      elevated-score: 12
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+  tracing:
+    sampling:
+      probability: ${OTEL_SAMPLING_PROBABILITY:1.0}
+
+resilience4j:
+  retry:
+    instances:
+      llmProvider:
+        max-attempts: 2
+        wait-duration: 400ms
+  circuitbreaker:
+    instances:
+      llmProvider:
+        sliding-window-size: 6
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+
+logging:
+  level:
+    com.finsar: INFO

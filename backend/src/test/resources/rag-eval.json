@@ -1,0 +1,22 @@
+[
+  { "query": "repeated UPI credits just below 50000 PAN threshold", "expectedClause": "Section 4.2" },
+  { "query": "smurfing structuring to avoid PAN reporting", "expectedClause": "Section 4.2" },
+  { "query": "multiple 49500 credits consolidated transfer out", "expectedClause": "Section 4.2" },
+  { "query": "student receiving structured credits below fifty thousand", "expectedClause": "Section 4.2" },
+  { "query": "funds leave account within 15 minutes after credit", "expectedClause": "Rule 7.1" },
+  { "query": "money mule rapid pass through 95 percent outflow", "expectedClause": "Rule 7.1" },
+  { "query": "retention time inflow outflow ratio mule account", "expectedClause": "Rule 7.1" },
+  { "query": "layering from shell company with no economic activity", "expectedClause": "Rule 7.1" },
+  { "query": "suspicious transaction report to FIU-IND within seven days", "expectedClause": "Section 12 / PML Rules" },
+  { "query": "PMLA reporting obligation records identity", "expectedClause": "Section 12 / PML Rules" },
+  { "query": "STR irrespective of amount", "expectedClause": "Section 12 / PML Rules" },
+  { "query": "failure to report suspicious transaction penalty", "expectedClause": "Section 12 / PML Rules" },
+  { "query": "cross border wire transfer originator beneficiary missing", "expectedClause": "Wire Transfer Rule" },
+  { "query": "SWIFT transfer to high risk jurisdiction shell company", "expectedClause": "Wire Transfer Rule" },
+  { "query": "beneficial owner of corporate beneficiary", "expectedClause": "Wire Transfer Rule" },
+  { "query": "occupation inconsistent with transaction turnover", "expectedClause": "Section 38" },
+  { "query": "customer risk categorisation enhanced monitoring shell company", "expectedClause": "Section 38" },
+  { "query": "declared income mismatch high risk customer", "expectedClause": "Section 38" },
+  { "query": "high risk beneficial ownership periodic review", "expectedClause": "Section 38" },
+  { "query": "UPI structuring and mule pass-through combined", "expectedClause": "Section 4.2" }
+]
