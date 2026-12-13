@@ -178,15 +178,28 @@ deploy/       Reference Render/Vercel deployment configuration
 scripts/      Demo helpers
 ```
 
-## Roadmap
+## Scope and limitations
 
-- Add server-side alerts, cases, SAR-list and paginated transaction APIs to replace derived frontend views.
-- Add committed Vitest/MSW and Playwright coverage for the frontend journey.
-- Run k6 and optimize the graph endpoint for the 1M-transaction dataset.
-- Replace the offline hashed embedding with a production all-MiniLM/OpenAI embedding profile.
-- Add MFA, external hash anchoring and WORM audit retention.
-- Deploy a read-only public demo with rotated credentials.
+- **Data is synthetic.** The accounts, transactions and regulatory corpus are demo data, not real customer records.
+- **The SAR output is FIU-IND-style, not an official filing.** The app does not submit to FIU-IND's FINnet portal.
+- **The regulatory mapping is a simplified demonstration, not legal advice.** Compliance officers must validate every citation.
+- **There is no core-banking integration.** Data enters through the REST ingestion API, CSV importer or seeded demo dataset.
+- **The LLM is optional.** A deterministic fallback always produces the SAR narrative.
+- **The risk weights are expert-configured**, not a statistically trained production model.
+- **The audit chain is not externally anchored**, and demo deployments do not use MFA.
+- The GraphQL-free REST API is intentionally simple; the project is a reference implementation, not a certified bank system.
+
+## What I'd do next
+
+- Stream transactions from Kafka or a core-banking event bus instead of request/batch ingestion.
+- Move network analysis to a graph database for deep path, cycle and ring queries.
+- Add model-based anomaly scoring alongside the explainable rules.
+- Implement the real FINnet XML schema and a certified filing workflow.
+- Add MFA, WORM audit retention and external hash anchoring.
+- Replace the offline hashed embedding with a production all-MiniLM or OpenAI embedding profile.
+- Run k6 and optimize the graph endpoint on the 1M-transaction dataset.
+- Add a read-only demo mode with a nightly reset and rate limits.
 
 ## Status
 
-This repository is a working reference implementation with known demo assumptions. Claims are limited to what is measured or implemented in the repo; see `docs/PERFORMANCE.md` and `docs/COMPLIANCE_MAPPING.md` for the honest boundaries.
+This repository is a working reference implementation with known demo assumptions. Claims are limited to what is measured or implemented in the repo; see `docs/PERFORMANCE.md`, `docs/EVALUATION.md` (when the labeled evaluation is added) and `docs/COMPLIANCE_MAPPING.md` for the honest boundaries.
