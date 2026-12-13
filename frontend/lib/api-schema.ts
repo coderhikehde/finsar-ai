@@ -196,6 +196,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/demo/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/accounts": {
         parameters: {
             query?: never;
@@ -626,6 +642,19 @@ export interface components {
             displayName?: string;
             role?: string;
             enabled?: boolean;
+            readOnly?: boolean;
+        };
+        DemoResetResponse: {
+            status?: string;
+            message?: string;
+            scenarios?: components["schemas"]["DemoScenarioDto"][];
+            resetAt?: string;
+        };
+        DemoScenarioDto: {
+            name?: string;
+            accountNumber?: string;
+            expectedTypology?: string;
+            description?: string;
         };
         CreateAccountRequest: {
             accountNumber: string;
@@ -654,6 +683,7 @@ export interface components {
             username?: string;
             displayName?: string;
             role?: string;
+            readOnly?: boolean;
         };
         LoginRequest: {
             username: string;
@@ -876,8 +906,8 @@ export interface components {
             totalElements?: number;
             /** Format: int32 */
             totalPages?: number;
-            sort?: components["schemas"]["SortObject"][];
             pageable?: components["schemas"]["PageableObject"];
+            sort?: components["schemas"]["SortObject"][];
             /** Format: int32 */
             numberOfElements?: number;
             first?: boolean;
@@ -890,12 +920,12 @@ export interface components {
             empty?: boolean;
         };
         PageableObject: {
-            sort?: components["schemas"]["SortObject"][];
             paged?: boolean;
             /** Format: int32 */
             pageNumber?: number;
             /** Format: int32 */
             pageSize?: number;
+            sort?: components["schemas"]["SortObject"][];
             unpaged?: boolean;
             /** Format: int64 */
             offset?: number;
@@ -1367,6 +1397,26 @@ export interface operations {
             };
         };
     };
+    reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DemoResetResponse"];
+                };
+            };
+        };
+    };
     create_1: {
         parameters: {
             query?: never;
@@ -1543,7 +1593,7 @@ export interface operations {
                 };
                 content: {
                     "*/*": {
-                        [key: string]: string;
+                        [key: string]: Record<string, never>;
                     };
                 };
             };
