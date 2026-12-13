@@ -1,0 +1,83 @@
+# Deployment
+
+The project is deployable to free-tier-friendly services. Nothing in this document claims a live public deployment already exists.
+
+## Topology
+
+```text
+Browser
+  └── Next.js frontend (Vercel)
+        └── Spring Boot backend (Render / Railway / Fly.io)
+              ├── PostgreSQL + PGVector (Neon / Supabase)
+              └── optional LLM provider (OpenAI / Groq)
+```
+
+## 1. Database
+
+Provision PostgreSQL with the `vector` extension enabled:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+```
+
+Copy the connection details into the backend environment:
+
+```bash
+DATABASE_URL=jdbc:postgresql://<host>:5432/<database>?sslmode=require
+DATABASE_USER=<user>
+DATABASE_PASSWORD=<password>
+```
+
+Flyway applies the schema automatically on backend startup.
+
+## 2. Backend
+
+Use `backend/Dockerfile` or `deploy/render.yaml`.
+
+Required environment:
+
+```bash
+JWT_SECRET=<at least 32 random characters>
+DEMO_PASSWORD=<strong demo password>
+CORS_ALLOWED_ORIGINS=https://<your-vercel-app>
+COOKIE_SECURE=true
+DATABASE_URL=...
+DATABASE_USER=...
+DATABASE_PASSWORD=...
+```
+
+Optional LLM keys: `OPENAI_API_KEY`, `GROQ_API_KEY`.
+
+Health check: `GET /health` or `GET /actuator/health`.
+
+## 3. Frontend
+
+Deploy `frontend/` to Vercel with root directory `frontend`. Configure:
+
+```bash
+NEXT_PUBLIC_API_URL=https://<your-backend-host>
+```
+
+`deploy/vercel.json` is a reference configuration; place it at the frontend project root if you want Vercel to use it.
+
+## 4. Demo credentials
+
+The backend seeds one user per role when `DEMO_PASSWORD` is set:
+
+| Username | Role |
+| --- | --- |
+| `analyst` | ANALYST |
+| `senior` | SENIOR_ANALYST |
+| `compliance` | COMPLIANCE_OFFICER |
+| `admin` | ADMIN |
+
+Use the value of `DEMO_PASSWORD` for all four demo users. Change it for any public demo and never publish the production value.
+
+## 5. Verification
+
+```bash
+curl https://<backend-host>/health
+curl -I https://<frontend-host>/
+```
+
+Open the frontend, log in as `analyst`, run the smurfing simulation, and confirm a SAR is generated. Approve it as `compliance`.
