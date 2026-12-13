@@ -57,6 +57,7 @@ export function NewTransactionDialog({
   const [ifsc, setIfsc] = React.useState("");
   const [idempotencyKey, setIdempotencyKey] = React.useState(() => crypto.randomUUID());
   const [result, setResult] = React.useState<SubmitResult | null>(null);
+  const [future, setFuture] = React.useState(false);
 
   React.useEffect(() => {
     if (!open) return;
@@ -70,11 +71,16 @@ export function NewTransactionDialog({
     setBank("");
     setIfsc("");
     setResult(null);
+    setFuture(false);
     setIdempotencyKey(crypto.randomUUID());
   }, [open]);
 
+  const onTimestampChange = (value: string) => {
+    setTimestamp(value);
+    setFuture(new Date(value).getTime() > Date.now() + 60_000);
+  };
+
   const sameAccount = fromAccount.trim().length > 0 && fromAccount.trim().toLowerCase() === toAccount.trim().toLowerCase();
-  const future = new Date(timestamp).getTime() > Date.now() + 60_000;
   const amountValue = Number(amount);
   const valid =
     fromAccount.trim().length > 0 &&
@@ -213,7 +219,7 @@ export function NewTransactionDialog({
               id="txn-time"
               type="datetime-local"
               value={timestamp}
-              onChange={(event) => setTimestamp(event.target.value)}
+              onChange={(event) => onTimestampChange(event.target.value)}
               aria-invalid={future}
             />
             {future && <p className="text-[11px] text-destructive">Timestamp cannot be in the future.</p>}

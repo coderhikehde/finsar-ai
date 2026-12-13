@@ -7,7 +7,7 @@ const PUBLIC_PATHS = ["/login"];
  * after login. The real access token is never stored in a cookie readable by
  * middleware; the client AuthProvider revalidates it against the API.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = request.cookies.has("finsar_session");
   const isPublic = PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));

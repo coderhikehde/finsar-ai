@@ -85,10 +85,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [now, setNow] = React.useState(() => Date.now());
   const tokenRef = React.useRef<string | null>(null);
   const refreshPromise = React.useRef<Promise<string | null> | null>(null);
-  const lastActivity = React.useRef<number>(Date.now());
+  const lastActivity = React.useRef<number>(0);
   const mounted = React.useRef(true);
 
-  tokenRef.current = session?.accessToken ?? null;
+  React.useEffect(() => {
+    tokenRef.current = session?.accessToken ?? null;
+  }, [session]);
 
   const applySession = React.useCallback((next: StoredSession) => {
     persist(next);
@@ -134,6 +136,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Bootstrap: restore a warm session or exchange the httpOnly refresh cookie.
   React.useEffect(() => {
     mounted.current = true;
+    lastActivity.current = Date.now();
     const stored = readStored();
     if (stored && stored.expiresAt > Date.now() + 10_000) {
       setSession(stored);
