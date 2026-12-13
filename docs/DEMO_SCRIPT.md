@@ -1,11 +1,18 @@
 # FinSAR AI - 3-minute demo script
 
-Reset to a clean local demo before recording:
+Demo environment: the deployed app runs with `DEMO_MODE=true`, so a persistent
+"Demo environment - synthetic data only" banner is visible and the four demo
+accounts are read-only (they cannot manage users, change passwords or import
+data). Use the `DEMO_PASSWORD` configured on the deployment.
+
+Reset to a clean demo before recording:
 
 ```bash
-CONFIRM=yes ./scripts/reset-demo.sh
-# restart the backend afterwards
+BASE_URL=https://finsar-backend.onrender.com DEMO_PASSWORD=... ./scripts/reset-demo.sh
 ```
+
+The ADMIN reset restores the smurfing, layering and benign scenarios. It is also
+available in **Settings -> Demo data** and keeps users, sessions and the audit log.
 
 ## 0:00 - Problem (20s)
 
@@ -13,24 +20,20 @@ CONFIRM=yes ./scripts/reset-demo.sh
 
 ## 0:20 - Login and dashboard (20s)
 
-1. Sign in as `analyst`.
-2. Show the dashboard KPI cards, risk mix and attention table.
-3. Point out the role badge and maker-checker notice.
+1. Open the live URL. Mention the free-tier cold start (the first load can take ~30 seconds) and the synthetic-data banner.
+2. Sign in as `analyst` (read-only demo).
+3. Show the dashboard KPI cards, risk mix and attention table.
+4. Point out the role badge and maker-checker notice.
 
-## 0:40 - Import a structuring pattern (30s)
+## 0:40 - Seeded scenarios (30s)
 
-Open a terminal and import the sample CSV:
+1. Open **Transactions** for account `10294` and show the five ₹49,500 credits plus the consolidated offshore outflow.
+2. Point out burst highlighting and the structured-credit flag.
+3. Open `88310` to show the SWIFT shell inflows and rapid onward transfers.
+4. Say: "The ADMIN reset reseeds these three scenarios - smurfing, layering and a benign salaried account - without shell access."
 
-```bash
-python3 scripts/import_csv.py samples/transactions_smurfing.csv \
-  --base-url http://localhost:8081 \
-  --username admin \
-  --password "$DEMO_PASSWORD"
-```
-
-Then open **Transactions** and show the five ₹49,500 credits plus the consolidated outflow. Point out burst highlighting and the structured-credit flag.
-
-If the CSV upload UI is available in your build, use it instead and show the preview and import summary.
+Demo imports are intentionally disabled for read-only demo users; use the reset
+endpoint or a non-demo account if you want to show CSV ingestion.
 
 ## 1:10 - Alert and case (20s)
 
@@ -40,7 +43,7 @@ If the CSV upload UI is available in your build, use it instead and show the pre
 
 ## 1:30 - Live AI investigation and audit trail (30s)
 
-1. On **Account 360 → #10294**, click **Run investigation**.
+1. On **Account 360 -> #10294**, click **Run investigation**.
 2. Open the **Investigation Trail** tab.
 3. Expand one step and show the tool name, arguments hash, result hash and latency.
 4. Show the narrative split view and the cited evidence.
@@ -58,10 +61,10 @@ If the CSV upload UI is available in your build, use it instead and show the pre
 
 Show the README or docs on screen:
 
-- PGVector RAG evaluation: **hit@3 = 1.000 (20/20)**
-- 1M-transaction run: **92 ms p95** account feed
-- Backend: **29 tests**, frontend: **40 Vitest tests** + **1 Playwright journey**
-- Architecture: Next.js → Spring Boot/Java 21 → PostgreSQL + PGVector, with optional LLM and deterministic fallback.
+- RAG evaluation: **hit@3 = 1.000 (20/20)**
+- Backend: **42 tests**; frontend: **40 Vitest tests** + **1 Playwright journey**
+- Access-control matrix: every endpoint probed anonymously and as ANALYST, SENIOR_ANALYST, COMPLIANCE_OFFICER, ADMIN and a non-demo ADMIN
+- Architecture: Next.js 16 -> Spring Boot/Java 21 -> PostgreSQL + PGVector, with optional LLM and deterministic fallback
 
 Close:
 
