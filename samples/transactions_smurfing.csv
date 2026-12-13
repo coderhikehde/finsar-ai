@@ -1,0 +1,7 @@
+fromAccount,toAccount,amount,timestamp,channel,flagReason,country
+MULE-EXT-A,10294,49500.00,now-6m,UPI,Structured credit 1,India
+MULE-EXT-B,10294,49500.00,now-5m,IMPS,Structured credit 2,India
+MULE-EXT-C,10294,49500.00,now-4m,UPI,Structured credit 3,India
+MULE-EXT-D,10294,49500.00,now-3m,IMPS,Structured credit 4,India
+MULE-EXT-E,10294,49500.00,now-2m,UPI,Structured credit 5,India
+10294,OFFSHORE-CSV-1,245000.00,now,SWIFT,Consolidated offshore transfer,United Arab Emirates

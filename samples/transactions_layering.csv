@@ -1,0 +1,8 @@
+fromAccount,toAccount,amount,timestamp,channel,flagReason,country
+SHELL-HK-1,88310,875000.00,now-8m,SWIFT,Layering inflow,Hong Kong
+SHELL-DXB-2,88310,875000.00,now-7m,SWIFT,Layering inflow,United Arab Emirates
+CYPRUS-NOMINEE-3,88310,875000.00,now-6m,SWIFT,Layering inflow,Cyprus
+BVI-HOLDCO-4,88310,875000.00,now-5m,SWIFT,Layering inflow,British Virgin Islands
+88310,BVI-HOLDCO-77,1150000.00,now-3m,SWIFT,Onward layering,British Virgin Islands
+88310,CYPRUS-NOMINEE-12,1150000.00,now-2m,SWIFT,Onward layering,Cyprus
+88310,OFFSHORE-TRUST-88,1150000.00,now-1m,SWIFT,Onward layering,United Arab Emirates

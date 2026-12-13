@@ -1,0 +1,4 @@
+accountNumber,holderName,occupation,declaredMonthlyIncome,currentBalance,accountType,pan,kycStatus,riskStatus
+66001,Meera Iyer,Salaried Software Engineer,145000.00,275000.00,SAVINGS,ABCDE1234F,VERIFIED,NORMAL
+66002,Arjun Rao,Business Owner,320000.00,980000.00,CURRENT,ABCPR5678K,VERIFIED,NORMAL
+66003,Sunrise Traders,Shell Corp,50000.00,120000.00,CORPORATE,AAAAT1234C,PENDING,NORMAL

@@ -1,0 +1,5 @@
+fromAccount,toAccount,amount,timestamp,channel,flagReason,country
+66001,66002,12000.00,now-2h,NEFT,Supplier payment,India
+66002,66001,4500.00,now-90m,UPI,Refund,India
+66001,GROCERY-MART,1800.00,now-1h,UPI,Groceries,India
+66003,66002,75000.00,now-30m,RTGS,Invoice settlement,India

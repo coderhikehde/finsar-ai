@@ -120,6 +120,15 @@ The script runs three scenarios against the API:
 
 A 3-minute UI walkthrough is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
+### Sample bank data
+
+[`samples/`](samples/) contains `accounts.csv`, `transactions_clean.csv`, `transactions_smurfing.csv`, `transactions_layering.csv` and a README. Import them with:
+
+```bash
+python3 scripts/import_csv.py samples/accounts.csv \
+  --base-url http://localhost:8081 --username admin --password "$DEMO_PASSWORD"
+```
+
 ## Verification
 
 Backend:
